@@ -1,0 +1,11 @@
+qwenese-engine
+Copyright 2026 GrEarl
+
+The pre-tokenization regular expression in src/engine.js is adapted from
+pat_str in the official Qwen4 tokenizer.
+Copyright 2026 Alibaba Cloud
+https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/e45bb9529f2e6c3f4c2c91984926a3e1619f296d/tokenization_qwen4.py
+
+The expression was ported to JavaScript with global Unicode matching.
+The case-insensitive English contraction alternatives use explicit ASCII
+case pairs in place of the upstream inline case-insensitive group.

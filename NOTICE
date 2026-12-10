@@ -1,0 +1,92 @@
+qwenese-engine
+Copyright 2026 GrEarl
+
+The pre-tokenization regular expression in src/engine.js is adapted from
+pat_str in the official Qwen4 tokenizer.
+Copyright 2026 Alibaba Cloud
+https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/e45bb9529f2e6c3f4c2c91984926a3e1619f296d/tokenization_qwen4.py
+
+The expression was ported to JavaScript with global Unicode matching.
+The case-insensitive English contraction alternatives use explicit ASCII
+case pairs in place of the upstream inline case-insensitive group.
+
+server/vendor/engine.js is modified by Qwenty (it additionally exposes a
+word-level candidates() method and memoizes script profiles); see the notice
+at the top of that file. The data in server/data is unchanged.
+
+----------------------------------------------------------------------------
+Kana-kanji conversion data (server/mozc-dict/, downloaded from
+https://github.com/google/mozc, src/data/dictionary_oss/ and the top-level
+LICENSE; the files are used unmodified):
+
+  Mozc
+  Copyright 2010-2018, Google Inc. All rights reserved.
+  Licensed under the BSD 3-Clause License (server/mozc-dict/LICENSE-mozc.txt).
+
+  The Mozc OSS dictionary (dictionary00.txt .. dictionary09.txt,
+  connection_single_column.txt, id.def) is basically IPAdic
+  (mecab-ipadic-2.7.0-20070801), enriched with other data:
+
+  IPAdic
+  Copyright 2000, 2001, 2002, 2003 Nara Institute of Science and Technology.
+  All Rights Reserved. Use, reproduction, and distribution of this software is
+  permitted. Any copy of this software, whether in its original form or
+  modified, must include both the above copyright notice and the following
+  paragraphs (the NAIST disclaimer and the ICOT Free Software conditions /
+  NO WARRANTY text, reproduced in full in server/mozc-dict/LICENSE-mozc.txt
+  and server/mozc-dict/README.txt). These notices must accompany any
+  redistribution of the dictionary data or of a binary cache derived from it.
+
+  Okinawa Dictionary (http://sourceforge.jp/projects/o-dic/)
+  Public Domain Data; no restrictions on use, modification or distribution.
+
+The converter (server/converter.mjs) compiles these files into a binary cache
+in %LOCALAPPDATA%\Qwenty\cache on first run; the cache is a derived work of the
+dictionary and is covered by the same notices.
+
+----------------------------------------------------------------------------
+Zenzai / zenz (neural kana-kanji conversion model), server/zenz/:
+
+  zenz-v3.2-small-gguf (ggml-model-Q5_K_M.gguf)
+  Author: Miwa-Keita  https://huggingface.co/Miwa-Keita/zenz-v3.2-small-gguf
+  License: Creative Commons Attribution-ShareAlike 4.0 International
+           (CC BY-SA 4.0)  https://creativecommons.org/licenses/by-sa/4.0/
+  Based on the Zenzai approach of the azooKey project
+  (https://github.com/azooKey/AzooKeyKanaKanjiConverter, Docs/zenzai.md).
+  Source file SHA-256: 29c223d4c23327b80fd13ebb5ab2555057a46317997d5da391584ffbef0db673
+  Changes: none to the weights. At run time Qwenty writes a copy of the file in
+  which only the GGUF metadata key tokenizer.ggml.pre is changed to "default"
+  (stock llama.cpp cannot load the original pre-tokenizer name); tokenization is
+  done by server/zenz.mjs. Redistribution of that copy is under CC BY-SA 4.0.
+
+llama.cpp (server/llama/cpu/, release b13132, llama-b13132-bin-win-cpu-x64.zip,
+https://github.com/ggml-org/llama.cpp), unmodified binaries:
+
+  MIT License
+  Copyright (c) 2023-2026 The ggml authors
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+
+  The bundled libomp.dll is LLVM OpenMP (server/llama/cpu/LICENSE-LLVM-OpenMP).
+----------------------------------------------------------------------------
+Node.js (server/node/node.exe in the release zip, bundled unmodified)
+  Copyright Node.js contributors. MIT License; see server/node/LICENSE-node.txt
+  (includes the licenses of the third-party components of Node.js).
+
+server/lexicon.json: meaning labels for Qwenese replacements, generated for Qwenty.

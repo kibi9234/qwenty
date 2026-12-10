@@ -1,0 +1,31 @@
+# ビルド結果・配布物 (GitHub Releases に置く)
+build/
+dist/
+release/
+*.obj
+*.pdb
+*.ilk
+*.lib
+*.exp
+*.log
+
+# 大きいデータ (配布 zip に同梱。入手方法は README.md の「データ」)
+server/data/*
+!server/data/.gitkeep
+server/data.tar.gz
+server/llama/
+server/zenz/*.gguf
+server/node/
+server/mozc-dict/dictionary*.txt
+server/mozc-dict/connection_single_column.txt
+server/mozc-dict/id.def
+
+# 評価の作業ファイル
+server/eval/results-*
+server/eval/lexicon/batch-*.jsonl
+
+# エディター・OS
+.vs/
+.vscode/
+Thumbs.db
+desktop.ini
